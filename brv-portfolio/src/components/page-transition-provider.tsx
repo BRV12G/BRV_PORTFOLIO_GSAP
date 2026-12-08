@@ -52,6 +52,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   useGSAP(
     (_context, contextSafe) => {
+      const makeContextSafe =
+        contextSafe ?? ((callback: TransitionAnimation): TransitionAnimation => callback);
       const circles = gsap.utils.toArray<HTMLElement>(
         ".page-transition__circle",
         overlay.current,
@@ -60,7 +62,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       gsap.set(circles, { autoAlpha: 0, scale: 0.001 });
       gsap.set(mark.current, { autoAlpha: 0, rotationY: 0, scale: 0.72 });
 
-      coverAnimation.current = contextSafe((done: () => void) => {
+      coverAnimation.current = makeContextSafe((done: () => void) => {
         gsap.set(circleLayer.current, { autoAlpha: 1 });
         gsap.set(gradientLayer.current, { autoAlpha: 0 });
         gsap.set(circles, { autoAlpha: 1, scale: 0.001 });
@@ -105,7 +107,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
           );
       });
 
-      revealAnimation.current = contextSafe((done: () => void) => {
+      revealAnimation.current = makeContextSafe((done: () => void) => {
         const gradient = gradientLayer.current;
         if (!gradient) {
           done();
