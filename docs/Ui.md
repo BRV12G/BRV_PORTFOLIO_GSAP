@@ -2,6 +2,15 @@
 
 ## Direction
 
+## Implementation rules
+
+- Treat this document as the source of truth for all UI work. Read it before changing page styling or motion.
+- Use Tailwind utility classes for component layout, spacing, typography, color, responsive behavior, and interaction states. Keep `globals.css` for theme token definitions, Tailwind theme wiring, and genuinely shared base styles; do not add page-specific component styling there.
+- Use the project's installed libraries and plugins for their intended work. Use GSAP and `@gsap/react` for animation; do not add another animation library without an explicit request.
+- Use only the approved font pairing below: Playfair Display for headings and Lato for body and interface text. Keep the configured weights.
+- Use the palette tokens below (`rose`, `rose-soft`, `blue`, `slate`, `navy`, `blush-ivory`) instead of introducing unapproved colors. Keep light/dark theme behavior aligned with these tokens.
+- Before finishing a UI change, review the diff to ensure shared styles and unrelated pages were not removed or changed, then run the available lint/build checks when possible.
+
 - Warm, approachable palette with soft pastel tones.
 - Keep the rose and blue accents muted; avoid neon colors.
 - Use rose as the lead accent, with an approximate 60/40 rose-to-blue emphasis.

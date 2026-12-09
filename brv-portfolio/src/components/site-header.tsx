@@ -85,7 +85,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header-wrap">
+    <header className="site-header-wrap site-header-wrap--fixed">
       <div className="site-header">
         <Link className="site-brand" href="/" aria-label="BRV home">
           <span className="site-brand__mark">BRV</span>
