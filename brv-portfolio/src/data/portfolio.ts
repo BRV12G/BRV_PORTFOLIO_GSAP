@@ -24,6 +24,18 @@ export const portfolio = {
       result: "CGPA 8.53",
       period: "Aug 2021 - Dec 2025",
     },
+    {
+      qualification: "Higher Secondary school",
+      institution: "GVM's S.N.J.A. Higher Secondary School",
+      result: "79.67%",
+      period: "Jun 2020 - May 2021",
+    },
+    {
+      qualification: "Secondary school",
+      institution: "A. J. de Almeida High School",
+      result: "89.89%",
+      period: "Jun 2018 - May 2019",
+    },
   ],
   experience: [
     {
