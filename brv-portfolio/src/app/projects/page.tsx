@@ -1,5 +1,5 @@
-import { SectionPage } from "../../components/section-page";
+import { ProjectsShowcase } from "../../components/projects-showcase";
 
 export default function ProjectsPage() {
-  return <SectionPage title="Projects" number="01" />;
+  return <ProjectsShowcase />;
 }

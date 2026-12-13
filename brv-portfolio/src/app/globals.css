@@ -16,6 +16,12 @@
   color-scheme: dark;
   --background: #0E1F2F;
   --foreground: #E9D7D1;
+  --rose: #D5A4C1;
+  --rose-soft: #684F67;
+  --blue: #9CC0E6;
+  --slate: #B8C9D9;
+  --navy: #0E1F2F;
+  --blush-ivory: #E9D7D1;
 }
 
 @theme inline {
