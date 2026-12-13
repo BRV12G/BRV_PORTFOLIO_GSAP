@@ -2,26 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { useTheme } from "./theme-provider";
+import { RaisedButton } from "./raised-button";
 
 type IconName =
   | "home"
-  | "about"
   | "projects"
   | "experience"
   | "certifications"
-  | "education"
-  | "activities";
+  | "education";
 
 const navigationItems: { label: string; href: string; icon: IconName }[] = [
   { label: "Home", href: "/", icon: "home" },
-  { label: "About", href: "/#about", icon: "about" },
   { label: "Projects", href: "/projects", icon: "projects" },
   { label: "Experience", href: "/experience", icon: "experience" },
   { label: "Certifications", href: "/certifications", icon: "certifications" },
   { label: "Education", href: "/education", icon: "education" },
-  { label: "Activities", href: "/activities", icon: "activities" },
 ];
 
 function NavigationIcon({ name }: { name: IconName }) {
@@ -38,8 +34,6 @@ function NavigationIcon({ name }: { name: IconName }) {
   switch (name) {
     case "home":
       return <svg {...common}><path d="m3 10 9-7 9 7" /><path d="M5 9v12h14V9M9 21v-7h6v7" /></svg>;
-    case "about":
-      return <svg {...common}><circle cx="12" cy="8" r="3.2" /><path d="M5 21a7 7 0 0 1 14 0" /></svg>;
     case "projects":
       return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 4v5" /></svg>;
     case "experience":
@@ -48,8 +42,6 @@ function NavigationIcon({ name }: { name: IconName }) {
       return <svg {...common}><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1 7 4.5-2.5 4.5 2.5-1-7" /><path d="m10 9 1.3 1.3L14.5 7" /></svg>;
     case "education":
       return <svg {...common}><path d="m2.5 8 9.5-5 9.5 5-9.5 5-9.5-5Z" /><path d="M6 10v5c3.5 3 8.5 3 12 0v-5M21.5 8v6" /></svg>;
-    case "activities":
-      return <svg {...common}><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" /><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15ZM5 2l.6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6L5 2Z" /></svg>;
   }
 }
 
@@ -69,18 +61,9 @@ function ThemeIcon({ isDark }: { isDark: boolean }) {
 export function SiteHeader() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
-  const [hash, setHash] = useState("");
-
-  useEffect(() => {
-    const updateHash = () => setHash(window.location.hash);
-    updateHash();
-    window.addEventListener("hashchange", updateHash);
-    return () => window.removeEventListener("hashchange", updateHash);
-  }, [pathname]);
 
   function isActive(href: string) {
-    if (href === "/") return pathname === "/" && hash !== "#about";
-    if (href === "/#about") return pathname === "/" && hash === "#about";
+    if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
@@ -123,7 +106,7 @@ export function SiteHeader() {
           >
             <ThemeIcon isDark={theme === "dark"} />
           </button>
-          <Link className="contact-button" href="/#contact">Contact Me</Link>
+          <RaisedButton href={pathname === "/" ? "#contact" : "/#contact"} tone="blue">Contact Me</RaisedButton>
         </div>
       </div>
     </header>

@@ -5,12 +5,6 @@ const destinations = [
   { number: "02", title: "Experience", href: "/experience", tone: "blue" },
   { number: "03", title: "Certifications", href: "/certifications", tone: "pink" },
   { number: "04", title: "Education", href: "/education", tone: "blue" },
-  {
-    number: "05",
-    title: "Co-curricular activities",
-    href: "/activities",
-    tone: "rose",
-  },
 ];
 
 export function HomeNavigation() {

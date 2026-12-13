@@ -139,8 +139,7 @@ a:focus-visible {
 }
 
 .site-nav__link > svg,
-.theme-toggle svg,
-.contact-button svg {
+.theme-toggle svg {
   width: 1.35rem;
   height: 1.35rem;
   flex: 0 0 auto;
@@ -197,8 +196,7 @@ a:focus-visible {
   gap: 0.55rem;
 }
 
-.theme-toggle,
-.contact-button {
+.theme-toggle {
   min-height: 3.25rem;
   display: inline-flex;
   align-items: center;
@@ -219,20 +217,6 @@ a:focus-visible {
 .theme-toggle:hover {
   transform: rotate(-8deg);
   background: color-mix(in srgb, var(--blue) 25%, var(--background));
-}
-
-.contact-button {
-  padding: 0 1.15rem;
-  background: var(--blue);
-  font-size: 0.88rem;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: transform 180ms ease, background-color 180ms ease;
-}
-
-.contact-button:hover {
-  transform: translateY(-2px);
-  background: color-mix(in srgb, var(--blue) 82%, var(--rose));
 }
 
 .home-main,
@@ -383,6 +367,11 @@ a:focus-visible {
   padding-bottom: 7rem;
 }
 
+.home-anchor-section--contact form {
+  position: relative;
+  max-width: 52rem;
+}
+
 .section-page {
   min-height: 58vh;
   padding: clamp(5rem, 12vw, 9rem) 0;
@@ -477,18 +466,12 @@ a:focus-visible {
     font-size: 0.78rem;
   }
 
-  .theme-toggle,
-  .contact-button {
+  .theme-toggle {
     min-height: 2.45rem;
   }
 
   .theme-toggle {
     width: 2.45rem;
-  }
-
-  .contact-button {
-    padding: 0 0.8rem;
-    font-size: 0.8rem;
   }
 
   .home-main,
