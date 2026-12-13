@@ -113,7 +113,7 @@ export function ProjectsShowcase() {
 
   return (
     <div className={`min-h-screen ${theme === "dark" ? "bg-navy text-blush-ivory" : "bg-background text-navy"}`}>
-      <main ref={root} className="mx-auto min-h-screen w-[min(100%-1.5rem,1240px)] px-0 pb-2 pt-1 sm:w-[min(100%-2.5rem,1240px)] sm:pt-28">
+      <main ref={root} className="mx-auto min-h-screen w-[min(100%-1.5rem,1240px)] px-0 pb-2 pt-16 sm:w-[min(100%-2.5rem,1240px)] sm:pt-28">
       <div data-project-intro className="mb-10 sm:mb-12">
         <h1 className="font-heading text-[clamp(2.5rem,6vw,4.8rem)] font-semibold leading-none tracking-[-0.055em]">Projects</h1>
       </div>

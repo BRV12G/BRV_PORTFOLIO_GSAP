@@ -48,7 +48,7 @@ export default function CertificationsPage() {
 
   return (
     <main ref={root} className="min-h-screen bg-background text-foreground">
-      <section className="mx-auto w-[min(100%-1.5rem,1240px)] pb-16 pt-1 sm:w-[min(100%-2.5rem,1240px)] sm:pb-24 sm:pt-28">
+      <section className="mx-auto w-[min(100%-1.5rem,1240px)] pb-16 pt-16 sm:w-[min(100%-2.5rem,1240px)] sm:pb-24 sm:pt-28">
         <div className="mb-10 max-w-2xl sm:mb-14">
           <h1 className="font-heading text-[clamp(2.5rem,6vw,4.8rem)] font-semibold leading-none tracking-[-0.055em]">Certifications</h1>
         </div>

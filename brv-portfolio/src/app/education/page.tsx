@@ -214,7 +214,7 @@ export default function EducationPage() {
 
   return (
     <main className="relative h-[360vh] overflow-clip" ref={section}>
-      <div className="relative mx-auto h-screen min-h-[42rem] w-[calc(100%_-_2.5rem)] py-12 pt-[clamp(7rem,12vh,8.5rem)] max-[640px]:min-h-[44rem] max-[640px]:w-[calc(100%_-_1.5rem)] max-[640px]:pt-28 min-[921px]:max-w-[1120px]" ref={stage}>
+      <div className="relative mx-auto h-screen min-h-[42rem] w-[calc(100%_-_2.5rem)] py-12 pt-[clamp(7rem,12vh,8.5rem)] max-[640px]:min-h-[44rem] max-[640px]:w-[calc(100%_-_1.5rem)] max-[640px]:pt-20 min-[921px]:max-w-[1120px]" ref={stage}>
         <div className="relative z-10 max-w-3xl">
           <p className="eyebrow">Chapter 04 · Education</p>
           <h1 className="mt-2 max-w-[9ch] font-heading text-[clamp(2.5rem,5.8vw,5rem)] font-semibold leading-[0.95] tracking-[-0.06em]">Where the work began.</h1>

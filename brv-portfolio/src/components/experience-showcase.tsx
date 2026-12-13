@@ -166,7 +166,7 @@ export function ExperienceShowcase() {
   );
 
   return (
-    <main className="experience-page mx-auto w-[min(100%-2.5rem,1120px)] pb-12 pt-24 sm:pt-28" ref={page}>
+    <main className="experience-page mx-auto w-[min(100%-2.5rem,1120px)] pb-12 pt-16 sm:pt-28" ref={page}>
       <div className="experience-page__title mb-5">
         <h1 className="font-heading text-[clamp(2.5rem,6vw,4.8rem)] font-semibold leading-none tracking-[-0.055em]">Experience</h1>
       </div>

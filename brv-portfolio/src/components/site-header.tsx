@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { useTheme } from "./theme-provider";
 import { RaisedButton } from "./raised-button";
 
@@ -61,6 +62,7 @@ function ThemeIcon({ isDark }: { isDark: boolean }) {
 export function SiteHeader() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
@@ -68,37 +70,46 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header-wrap site-header-wrap--fixed">
-      <div className="site-header">
+    <header className="site-header-wrap site-header-wrap--fixed max-[640px]:!px-2 max-[640px]:!pt-2">
+      <div className="site-header max-[640px]:!relative max-[640px]:!min-h-0 max-[640px]:!grid-cols-[auto_1fr] max-[640px]:!gap-2 max-[640px]:!p-1 max-[640px]:!rounded-full">
         <Link className="site-brand" href="/" aria-label="BRV home">
-          <span className="site-brand__mark">BRV</span>
+          <span className="site-brand__mark max-[640px]:!size-10">BRV</span>
         </Link>
 
-        <nav className="site-nav" aria-label="Main navigation">
+        <nav className={`site-nav max-[920px]:!justify-start max-[920px]:!overflow-x-auto ${mobileOpen ? "max-[640px]:!absolute max-[640px]:!z-20 max-[640px]:!top-[calc(100%+0.5rem)] max-[640px]:!right-0 max-[640px]:!left-0 max-[640px]:!flex max-[640px]:!flex-col max-[640px]:!items-stretch max-[640px]:!justify-start max-[640px]:!gap-1 max-[640px]:!p-2 max-[640px]:!rounded-[1.2rem] max-[640px]:!border max-[640px]:!border-slate/20 max-[640px]:!bg-background/95 max-[640px]:!shadow-2xl max-[640px]:!backdrop-blur-md" : "max-[640px]:!hidden"}`} aria-label="Main navigation">
           {navigationItems.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`site-nav__link${active ? " is-active" : ""}`}
+                className={`site-nav__link max-[640px]:!w-full max-[640px]:!min-w-0 max-[640px]:!h-11 max-[640px]:!justify-start max-[640px]:!px-3${active ? " is-active" : ""}`}
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
               >
                 <NavigationIcon name={item.icon} />
                 {active ? (
                   <span className="site-nav__active-label">{item.label}</span>
                 ) : (
-                  <span className="site-nav__tooltip" aria-hidden="true">{item.label}</span>
+                  <span className={`site-nav__tooltip ${mobileOpen ? "max-[640px]:!static max-[640px]:!inline max-[640px]:!p-0 max-[640px]:!border-0 max-[640px]:!bg-transparent max-[640px]:!text-inherit max-[640px]:!opacity-100 max-[640px]:!transform-none max-[640px]:!shadow-none max-[640px]:!pointer-events-auto max-[640px]:!text-sm" : ""}`} aria-hidden="true">{item.label}</span>
                 )}
               </Link>
             );
           })}
+          <RaisedButton
+            href={pathname === "/" ? "#contact" : "/#contact"}
+            tone="blue"
+            className="!hidden max-[640px]:!flex max-[640px]:!w-full max-[640px]:[&>span]:!w-full"
+            onClick={() => setMobileOpen(false)}
+          >
+            Contact Me
+          </RaisedButton>
         </nav>
 
-        <div className="site-header__actions">
+        <div className="site-header__actions max-[640px]:!col-start-2 max-[640px]:!row-start-1 max-[640px]:!justify-self-end">
           <button
-            className="theme-toggle"
+            className="theme-toggle max-[640px]:!min-h-10 max-[640px]:!w-10"
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
@@ -106,7 +117,21 @@ export function SiteHeader() {
           >
             <ThemeIcon isDark={theme === "dark"} />
           </button>
-          <RaisedButton href={pathname === "/" ? "#contact" : "/#contact"} tone="blue">Contact Me</RaisedButton>
+          <RaisedButton href={pathname === "/" ? "#contact" : "/#contact"} tone="blue" className="max-sm:hidden">Contact Me</RaisedButton>
+          <button
+            type="button"
+            className="hidden size-10 place-items-center rounded-full border border-slate/25 text-navy transition-colors hover:bg-blue max-sm:grid"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
+            <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
+              <span className={`h-0.5 w-full rounded-full bg-current transition-transform ${mobileOpen ? "translate-y-2 rotate-45" : ""}`} />
+              <span className={`h-0.5 w-full rounded-full bg-current transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
+              <span className={`h-0.5 w-full rounded-full bg-current transition-transform ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+            </span>
+          </button>
         </div>
       </div>
     </header>
