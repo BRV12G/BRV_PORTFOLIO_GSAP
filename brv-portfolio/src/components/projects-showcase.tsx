@@ -163,8 +163,8 @@ export function ProjectsShowcase() {
                     <span className="mt-1 block text-sm text-slate/65">{project.period}</span>
                   </div>
                   <div className="flex shrink-0 gap-2 pt-1 text-xs font-bold">
-                    {"live" in project && <RaisedIconButton label={`Open live website for ${project.name}`} href={project.live} icon={<WebsiteClickIcon className="size-5" />} tone="blue" className="!w-14" onClick={(event) => event.stopPropagation()} />}
-                    <RaisedIconButton label={`Open GitHub repository for ${project.name}`} href={project.source} icon={<GitHubIcon className="size-5" />} tone="rose-soft" className="!w-14" onClick={(event) => event.stopPropagation()} />
+                    {"live" in project && <RaisedIconButton label={`Open live website for ${project.name}`} href={project.live} icon={<WebsiteClickIcon className="size-5" />} tone="blue" contrast="theme" className="!w-14" onClick={(event) => event.stopPropagation()} />}
+                    <RaisedIconButton label={`Open GitHub repository for ${project.name}`} href={project.source} icon={<GitHubIcon className="size-5" />} tone="rose-soft" contrast="theme" className="!w-14" onClick={(event) => event.stopPropagation()} />
                   </div>
                 </div>
                 <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate/80">{project.summary}</p>

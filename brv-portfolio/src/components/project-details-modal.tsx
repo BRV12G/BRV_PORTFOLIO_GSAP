@@ -56,8 +56,8 @@ export function ProjectDetailsModal({ project, onClose }: { project: Project; on
             <p className="mt-1 text-sm font-bold text-slate/65">{project.period}</p>
           </div>
           <div className="flex shrink-0 gap-2 pt-1">
-            {"live" in project && <RaisedIconButton label={`Open live website for ${project.name}`} href={project.live} icon={<WebsiteClickIcon className="size-5" />} tone="blue" className="!w-14" />}
-            <RaisedIconButton label={`Open GitHub repository for ${project.name}`} href={project.source} icon={<GitHubIcon className="size-5" />} tone="rose-soft" className="!w-14" />
+            {"live" in project && <RaisedIconButton label={`Open live website for ${project.name}`} href={project.live} icon={<WebsiteClickIcon className="size-5" />} tone="blue" contrast="theme" className="!w-14" />}
+            <RaisedIconButton label={`Open GitHub repository for ${project.name}`} href={project.source} icon={<GitHubIcon className="size-5" />} tone="rose-soft" contrast="theme" className="!w-14" />
           </div>
         </div>
 

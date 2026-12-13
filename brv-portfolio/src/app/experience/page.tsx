@@ -1,5 +1,5 @@
-import { SectionPage } from "../../components/section-page";
+import { ExperienceShowcase } from "../../components/experience-showcase";
 
 export default function ExperiencePage() {
-  return <SectionPage title="Experience" number="02" />;
+  return <ExperienceShowcase />;
 }
