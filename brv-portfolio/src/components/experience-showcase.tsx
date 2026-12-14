@@ -32,7 +32,7 @@ const experienceGroups = [
     accent: "blue",
     relationship: undefined,
     promotion: undefined,
-    roles: [portfolio.experience[2], portfolio.experience[3]],
+    roles: [portfolio.experience[2]],
   },
   {
     category: "internship",
@@ -56,7 +56,7 @@ const experienceGroups = [
     accent: "blue",
     relationship: undefined,
     promotion: undefined,
-    roles: [portfolio.experience[5]],
+    roles: [portfolio.experience[3]],
   },
 ] as const;
 
@@ -194,7 +194,7 @@ export function ExperienceShowcase() {
           onClick={() => setActiveTab("internship")}
         >
           Internships
-          <span className="text-[0.7rem] font-normal opacity-65">04 roles</span>
+          <span className="text-[0.7rem] font-normal opacity-65">03 roles</span>
         </button>
       </div>
 
@@ -217,7 +217,7 @@ export function ExperienceShowcase() {
                   {group.label && (
                     <p className="m-0 text-xs font-bold uppercase tracking-[0.12em] text-slate">{group.label}</p>
                   )}
-                  <h2 className="mt-1.5 font-heading text-[clamp(2rem,4vw,3.7rem)] font-semibold leading-none tracking-[-0.045em]">{group.company}</h2>
+                  <h2 className="mt-1.5 font-heading text-[clamp(2rem,4vw,3.7rem)] font-semibold leading-none tracking-[-0.045em] max-[640px]:text-[clamp(1.6rem,8vw,2.2rem)]">{group.company}</h2>
                   {group.childCompany && (
                     <p className="mt-1.5 text-sm font-bold text-navy">↳ {group.childCompany}</p>
                   )}
@@ -246,8 +246,8 @@ export function ExperienceShowcase() {
                         )}
                       </div>
                       <div className="mt-2 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                        <h3 className="m-0 font-heading text-[clamp(1.6rem,3vw,2.35rem)] font-semibold leading-tight tracking-[-0.035em]">{role.role}</h3>
-                        {!(activeTab === "full-time" && roleIndex === 0 && groupIndex === 0) && (
+                        <h3 className="m-0 font-heading text-[clamp(1.6rem,3vw,2.35rem)] font-semibold leading-tight tracking-[-0.035em] max-[640px]:text-[clamp(1.35rem,6vw,1.75rem)]">{role.role}</h3>
+                        {"letter" in role && "letterLabel" in role && role.letter && role.letterLabel && !(activeTab === "full-time" && roleIndex === 0 && groupIndex === 0) && (
                           <RaisedIconButton
                             className="!w-14"
                             icon={<LetterIcon />}
@@ -263,10 +263,10 @@ export function ExperienceShowcase() {
                       <p className="mb-4 mt-0 text-xs font-bold uppercase tracking-[0.04em] text-slate">{role.employmentType} · {role.workMode}</p>
                       {role.highlights.length > 0 && (
                         <ul className="m-0 grid list-none gap-2.5 p-0">
-                          {role.highlights.map((highlight) => <li className="relative pl-5 leading-relaxed text-slate before:absolute before:left-0 before:top-[0.72em] before:size-1.5 before:-translate-y-1/2 before:rounded-full before:bg-rose before:content-['']" key={highlight}>{highlight}</li>)}
+                          {role.highlights.map((highlight) => <li className="relative pl-5 leading-relaxed text-slate max-[640px]:text-sm max-[640px]:leading-6 before:absolute before:left-0 before:top-[0.72em] before:size-1.5 before:-translate-y-1/2 before:rounded-full before:bg-rose before:content-['']" key={highlight}>{highlight}</li>)}
                         </ul>
                       )}
-                      {role.skills && (
+                      {"skills" in role && role.skills && (
                         <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Skills used">
                           {role.skills.map((skill) => <span className="rounded-full border border-slate/20 px-2 py-1 text-[0.7rem] font-bold text-slate" key={skill}>{skill}</span>)}
                         </div>
